@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breast Cancer Gene Mutation &amp; Overall Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <a class="nav-brand" href="#">Breast Cancer &amp; Gene Mutation</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#methods">Methods</a></li>
+      <li><a href="#results">Results</a></li>
+    </ul>
+  </nav>
+
+
+  <div class="hero">
+
+    <span class="tag">MSK-CHORD · 2024 | BIOS 629</span>
+
+    <h1>Breast Cancer Gene Mutation &amp; Overall Survival</h1>
+
+    <p class="subtitle">
+      We analyzed overall survival in breast cancer patients from the MSK-CHORD 2024 cohort,
+      examining whether mutations in <strong>TP53</strong>, <strong>BRCA1</strong>, and
+      <strong>PIK3CA</strong> are associated with survival outcomes after adjusting for age
+      and tumor stage.
+    </p>
+
+    <div class="hero-actions">
+      <a href="https://github.com/username/repo" class="btn-outline" target="_blank">Code</a>
+      <a href="https://cbioportal.org"           class="btn-outline" target="_blank">Data (cBioPortal)</a>
+    </div>
+
+  </div>
+
+
+  <main>
+
+    <section id="about">
+      <div class="container">
+        <h2>About</h2>
+        <p>
+          The <strong>MSK-CHORD 2024</strong> cohort contains breast cancer patients
+          with genomic profiling and clinical follow-up data.
+          We focused on patients with available mutation status for
+          TP53, BRCA1, and PIK3CA, along with recorded overall survival (OS) information.
+        </p>
+        <p>
+          Our primary outcome was <strong>overall survival</strong> (time from diagnosis to
+          death or last follow-up, in months). Key variables included mutation status
+          (mutated vs. wild-type) for each of the three genes, patient age, and
+          tumor stage (Stage I–IV).
+        </p>
+      </div>
+    </section>
+
+
+    <section id="methods">
+      <div class="container">
+        <h2>Methods</h2>
+        <p>
+          Survival analyses were performed in R using the
+          <code>survival</code> and <code>survminer</code> packages.
+          We applied the following approach:
+        </p>
+        <ul>
+          <li><strong>Kaplan-Meier curves</strong> with log-rank tests — unadjusted survival comparison for each gene (mutated vs. wild-type)</li>
+          <li><strong>Univariate Cox models</strong> — hazard ratio for each gene individually, no covariates</li>
+          <li><strong>Multivariable Cox proportional hazards model</strong> — all three genes simultaneously, adjusted for age and tumor stage (I–IV)</li>
+          <li><strong>Proportional hazards assumption</strong> verified via Schoenfeld residual tests</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <section id="results">
+      <div class="container">
+        <h2>Results</h2>
+
+        <div class="fig-grid">
+
+          <figure>
+            <p class="fig-finding">
+              TP53 mutation was associated with significantly worse survival;
+              BRCA1 and PIK3CA showed no significant difference by mutation status.
+            </p>
+            <img src="figures/KM_combined.png"
+                 alt="Kaplan-Meier survival curves for TP53, BRCA1, and PIK3CA mutation status">
+            <figcaption>
+              <strong>Figure 1.</strong> Kaplan-Meier overall survival curves stratified by
+              mutation status (mutated vs. wild-type) for TP53 (A), BRCA1 (B), and PIK3CA (C).
+              Shaded regions represent 95% confidence intervals. P-values from log-rank tests are shown.
+            </figcaption>
+          </figure>
+
+          <figure>
+            <p class="fig-finding">
+              In univariate analysis, TP53 mutation was the only gene with a significantly
+              elevated hazard ratio.
+            </p>
+            <img src="figures/Uni_Forest.png"
+                 alt="Forest plot of univariate Cox model hazard ratios">
+            <figcaption>
+              <strong>Figure 2.</strong> Forest plot of hazard ratios (HR) with 95% confidence
+              intervals from univariate Cox proportional hazards models. Each gene was modeled
+              separately without covariates. Red = statistically significant (p &lt; 0.05).
+            </figcaption>
+          </figure>
+
+          <figure>
+            <p class="fig-finding">
+              After adjusting for age and tumor stage, TP53 mutation remained a significant
+              predictor of worse overall survival.
+            </p>
+            <img src="figures/Multi_Forest.png"
+                 alt="Forest plot of multivariable Cox model adjusted hazard ratios">
+            <figcaption>
+              <strong>Figure 3.</strong> Forest plot of adjusted hazard ratios from a
+              multivariable Cox proportional hazards model including TP53, BRCA1, PIK3CA
+              mutation status, age (per year), and tumor stage. Reference: wild-type / Stage I.
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+
+    <section id="team">
+      <div class="container">
+        <h2>Team</h2>
+        <ul>
+          <li>Yiqiao Zhu</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer>
+    <p>
+      Patient-level MSK-CHORD data are available through
+      <a href="https://cbioportal.org">cBioPortal</a>
+      under controlled access. Analysis code is freely available.
+    </p>
+    <p>
+      Questions? <a href="mailto:sgyzhu@umich.edu">sgyzhu@umich.edu</a>
+    </p>
+  </footer>
+
+</body>
+</html>
